@@ -578,7 +578,11 @@ class $$PendingEventsTableTableManager extends RootTableManager<
             createdAtMs: createdAtMs,
           ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map((e) => (
+                    e.readTable<$PendingEventsTable, PendingEventRow>(table),
+                    BaseReferences<_$EventQueueDatabase, $PendingEventsTable,
+                        PendingEventRow>(db, table, e)
+                  ))
               .toList(),
           prefetchHooksCallback: null,
         ));
