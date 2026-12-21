@@ -1,3 +1,6 @@
+## Unreleased
+- **Change**: drift ^2.32.0 and drift_flutter ^0.3.0, which use sqlite3 3.x. sqlite3 3.x ships its native library through build hooks, so `sqlite3_flutter_libs` is no longer a dependency.
+
 ## 0.4.0
 - **New**: Opt-in batched event tracking via `batchingEnabled: true` in `OpenpanelOptions`. Configures `flushInterval` (default 60 s), `maxBatchSize` (default 50), and `maxRetries` (default 5). Events are persisted to a local SQLite database (drift) and flushed on a timer, when the queue reaches the size threshold, when the app backgrounds, or on an explicit `flush()` call. Events that fail delivery are retried up to `maxRetries` times before being dropped. Server-side validation rejections are dropped immediately without incrementing the retry counter. `clear()` (logout) leaves the queue intact — queued events deliver on the next flush under their original `profileId`, which is embedded in each payload at enqueue time.
 - **Fix**: `openpanel-sdk-version` header now correctly reflects the actual SDK version (was `0.2.0`, now `0.4.0`).
